@@ -1,0 +1,8 @@
+{
+  "name": "seatflow",
+  "deploy": {
+    "install": "npm ci --ignore-scripts --no-audit --no-fund",
+    "build": "npm test && npm run build",
+    "output_directory": "dist"
+  }
+}

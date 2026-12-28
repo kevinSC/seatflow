@@ -9,6 +9,11 @@
 /design/
 .DS_Store
 
+# Amplify build output and local state
+/.amplify/
+/.secrets/
+/amplify.local.json
+
 # Frontend build output
 node_modules/
 dist/

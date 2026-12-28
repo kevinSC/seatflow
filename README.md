@@ -34,7 +34,21 @@ countdown uses an absolute deadline even if the browser suspends the tab.
 
 ## Deploy from GitHub
 
-Connect `seatflow` to [Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/setting-up-GitHub-access.html).
+### AWS Amplify Gen 3
+
+Connect `seatflow` using the [GitHub deployment guide](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-app.html#_deploy_from_github).
+Select `main` for production and `./` as the root. After you connect the repository,
+pushes to `main` trigger a deployment. The root [amplify.jsonc](amplify.jsonc)
+runs the following commands on Node.js 24 and publishes only `dist/`:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test && npm run build
+```
+
+### Original Amplify Hosting
+
+Connect `seatflow` to [Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/setting-up-GitHub-access.html).
 Grant the GitHub App access only to the selected repository, choose `main`,
 use the repository root and an Amazon Linux 2023 image with Node.js 22.13+ (22.x).
 Keep automatic builds enabled and choose **Save and deploy** for the first build.
