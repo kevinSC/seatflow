@@ -1,0 +1,21 @@
+# Local configuration and agent state
+.env
+.env.*
+!.env.example
+*.local
+*.log
+/.atl/
+/odd/
+/design/
+.DS_Store
+
+# Frontend build output
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.vite/
+*.tsbuildinfo
+playwright-report/
+test-results/
