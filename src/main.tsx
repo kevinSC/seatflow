@@ -3,9 +3,13 @@ import { createRoot } from 'react-dom/client'
 import { empty, rows, selection, update, type Action } from './booking.ts'
 import './style.css'
 
-const money = (value: number) => '$' + value.toLocaleString('es-AR')
+const pesos = new Intl.NumberFormat('es-CO', {
+  style: 'currency', currency: 'COP', currencyDisplay: 'code', maximumFractionDigits: 0,
+})
+// Allow the currency code to wrap in narrow seat maps.
+const money = (value: number) => pesos.format(value).replace('\u00a0', ' ')
 
-function App() {
+export function App() {
   const [booking, setBooking] = useState(empty)
   const [now, setNow] = useState(Date.now)
   const { chosen, total } = selection(booking)
@@ -30,11 +34,11 @@ function App() {
   }, [held])
 
   return <>
-    <header><strong><i aria-hidden="true"/>SeatFlow</strong><span>Demo local</span></header>
+    <header><strong><i aria-hidden="true"/>SeatFlow</strong><span>Demostración</span></header>
     <main>
       <section aria-labelledby="title">
-        <h1 id="title">Elegí tus asientos</h1>
-        <p>Seleccioná una o más localidades. Los precios son por asiento.</p>
+        <h1 id="title">Elige tus asientos</h1>
+        <p>Selecciona uno o varios asientos. Los precios están en pesos colombianos.</p>
         <div className="map">
           <div className="stage">Escenario</div>
           {rows.map(row => <div className="row" key={row[0].id}>
@@ -64,7 +68,7 @@ function App() {
           {chosen.map(s => <div className="line" key={s.id}>
             Asiento {s.id}<span>{money(s.price)}</span>
           </div>)}
-          <div className="line total">Total (ARS)<span>{money(total)}</span></div>
+          <div className="line total">Total<span>{money(total)}</span></div>
           <div role="status">{booking.message}</div>
           {held && <div role="timer">Tiempo restante: 0{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')}</div>}
           <button className="action" disabled={!chosen.length}
@@ -78,4 +82,4 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App/>)
+if (!import.meta.env.SSR) createRoot(document.getElementById('root')!).render(<App/>)

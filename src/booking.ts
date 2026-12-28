@@ -13,7 +13,7 @@ export type Action = { type: 'toggle', id: string } | { type: 'hold' | 'release'
 
 export function update(state: Booking, action: Action, now: number): Booking {
   if (state.until !== null) {
-    if (now >= state.until) return { ...empty, message: 'La reserva venció. Elegí de nuevo.' }
+    if (now >= state.until) return { ...empty, message: 'La reserva venció. Vuelve a elegir tus asientos.' }
     if (action.type === 'release') return { ...empty, message: 'Liberaste tus asientos.' }
     return state
   }
